@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Дощ над Олімпом</title>
+<meta name="claude:search" content="Тривимірна космічна гра українською: капітан буксира «Чумак» виводить Цереру з поясу астероїдів, скидає її на вулкан Олімп, дивиться кінематографічну катастрофу на Марсі, засіває океан ціанобактеріями, повертається на орбіту Землі й через 50 років бачить міста під куполами та людей у дихальних масках. Можна встановити на телефон (PWA). Горизонтальний екран, керування пальцем, клавіатурою або мишею. Space game, Mars terraforming simulator, Ceres impact, 3D WebGL.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120806">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Олімп">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+  <div id="hud"></div>
+  <div id="stick"><i></i></div>
+  <div class="bar top"></div><div class="bar bot"></div>
+  <div id="cap"><b></b><p></p></div>
+  <div id="toast"></div>
+  <div id="screen"></div>
+  <div id="sys">
+    <button id="bSkip" hidden>Пропустити</button>
+    <button id="bSnd" aria-label="Звук">Звук: так</button>
+    <button id="bMenu" hidden>Меню</button>
+  </div>
+  <div id="load"><h1>Дощ над Олімпом</h1><p id="loadT">Прогріваю реактор…</p><div><i id="loadI"></i></div></div>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/world.js"></script>
+<script src="js/models.js"></script>
+<script src="js/people.js"></script>
+<script src="js/surface.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/cataclysm.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

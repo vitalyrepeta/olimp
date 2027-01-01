@@ -1,0 +1,5 @@
+// Локальний сервер: node serve.js, потім відкрити адресу на телефоні в тій самій мережі
+const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), port = +process.env.PORT || 8080;
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.png': 'image/png', '.woff2': 'font/woff2' }, ok = /^\/(index\.html|css\/[\w.-]+|js\/[\w.-]+|lib\/[\w.-]+|fonts\/[\w.-]+|icons\/[\w.-]+|manifest\.webmanifest|sw\.js)$/;
+http.createServer((q, r) => { let u = q.url.split('?')[0]; if (u === '/') u = '/index.html'; if (!ok.test(u)) { r.writeHead(404); return r.end(); } fs.readFile(path.join(__dirname, u), (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(u)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(d); }); })
+  .listen(port, () => { console.log('http://localhost:' + port); for (const a of Object.values(os.networkInterfaces()).flat()) if (a.family === 'IPv4' && !a.internal) console.log(`Телефон: http://${a.address}:${port}`); });
